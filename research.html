@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究 | 山田 太郎</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">山田 太郎<small>Taro Yamada</small></a>
+      <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">プロフィール<span>PROFILE</span></a></li>
+          <li><a href="research.html" aria-current="page">研究<span>RESEARCH</span></a></li>
+          <li><a href="works.html">作品<span>WORKS</span></a></li>
+          <li><a href="activities.html">活動<span>ACTIVITIES</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="en">Research</div>
+      <h1>研究</h1>
+      <p>研究全体の関心を一文で。例：文化や感性に関わる情報を、計算機でどう扱えるかを研究しています。</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 研究テーマ：1テーマ = 1つの div.theme -->
+    <section>
+      <h2>研究テーマ<span class="en">THEMES</span></h2>
+
+      <div class="theme">
+        <div class="card-img"><!-- <img src="images/research1.jpg" alt=""> -->画像</div>
+        <div>
+          <h3>研究テーマ1のタイトル</h3>
+          <p>背景・目的・手法・成果を3〜5文で説明します。専門外の人にも伝わる言葉を選ぶと、研究室サイトのように読みやすくなります。</p>
+          <ul class="keywords"><li>キーワード1</li><li>キーワード2</li><li>キーワード3</li></ul>
+        </div>
+      </div>
+
+      <div class="theme">
+        <div class="card-img">画像</div>
+        <div>
+          <h3>研究テーマ2のタイトル</h3>
+          <p>研究テーマ2の説明。</p>
+          <ul class="keywords"><li>キーワード1</li><li>キーワード2</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 業績 -->
+    <section>
+      <h2>研究業績<span class="en">PUBLICATIONS</span></h2>
+
+      <h3>論文（査読あり）</h3>
+      <ol class="pubs" reversed>
+        <li><span class="author"><strong>山田 太郎</strong>, 共著者 花子</span>: <span class="title">論文タイトル</span>, <span class="venue">○○学会論文誌</span>, Vol.○, No.○, pp.○–○, 2026. <a href="#">[PDF]</a> <a href="#">[DOI]</a></li>
+      </ol>
+
+      <h3>国際会議</h3>
+      <ol class="pubs" reversed>
+        <li><strong>Taro Yamada</strong>, Hanako Kyodo: <span class="title">Paper Title</span>, <span class="venue">Proc. of International Conference on ○○</span>, pp.○–○, 2026. <a href="#">[PDF]</a></li>
+      </ol>
+
+      <h3>国内発表</h3>
+      <ol class="pubs" reversed>
+        <li><strong>山田 太郎</strong>, 共著者 花子: <span class="title">発表タイトル</span>, <span class="venue">○○研究会</span>, 2026年12月.</li>
+        <li><strong>山田 太郎</strong>: <span class="title">発表タイトル</span>, <span class="venue">○○学会全国大会</span>, 2026年3月.</li>
+      </ol>
+    </section>
+
+    <!-- 研究費など（不要なら削除） -->
+    <section>
+      <h2>研究費・プロジェクト<span class="en">GRANTS &amp; PROJECTS</span></h2>
+      <table class="table">
+        <tr><th>2026–2027</th><td>○○財団 研究助成「○○に関する研究」（代表）</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year"></span> Taro Yamada</span>
+      <a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+  <script src="assets/main.js"></script>
+</body>
+</html>
