@@ -1,0 +1,175 @@
+/* ===== 基本設定（色を変えたいときはここを編集） ===== */
+:root {
+  --main: #1f3a5f;      /* メインカラー（紺） */
+  --accent: #c8553d;    /* アクセント（朱） */
+  --bg: #ffffff;
+  --bg-sub: #f5f6f8;
+  --text: #222;
+  --muted: #666;
+  --line: #e2e5ea;
+  --width: 960px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.85;
+  font-size: 16px;
+}
+a { color: var(--main); }
+a:hover { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+
+.container { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+
+/* ===== ヘッダー ===== */
+.site-header {
+  background: var(--main);
+  color: #fff;
+  position: sticky; top: 0; z-index: 10;
+}
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.site-title { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; letter-spacing: .04em; }
+.site-title small { font-weight: 400; opacity: .75; margin-left: .6em; font-size: .8rem; }
+.site-title:hover { color: #fff; }
+
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.nav a {
+  display: block; padding: 8px 14px; color: #fff; text-decoration: none;
+  font-size: .95rem; border-bottom: 2px solid transparent; line-height: 1.3; text-align: center;
+}
+.nav a span { display: block; font-size: .65rem; opacity: .7; letter-spacing: .08em; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--accent); color: #fff; }
+
+.nav-toggle { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+/* ===== ページ見出し ===== */
+.page-hero {
+  background: var(--bg-sub);
+  border-bottom: 1px solid var(--line);
+  padding: 48px 0 36px;
+}
+.page-hero h1 { margin: 0; font-size: 1.9rem; color: var(--main); }
+.page-hero .en { color: var(--accent); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+.page-hero p { margin: 8px 0 0; color: var(--muted); }
+
+main { padding: 40px 0 72px; }
+section { margin-bottom: 56px; }
+h2 {
+  font-size: 1.3rem; color: var(--main);
+  border-left: 5px solid var(--accent);
+  padding-left: 12px; margin: 0 0 20px;
+}
+h2 .en { font-size: .75rem; color: var(--muted); margin-left: .6em; letter-spacing: .1em; font-weight: 400; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+
+/* ===== プロフィール ===== */
+.profile {
+  display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start;
+}
+.profile-photo {
+  width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 6px;
+  background: var(--line);
+}
+.profile-name { font-size: 1.7rem; margin: 0; }
+.profile-name-en { color: var(--muted); margin: 0 0 12px; letter-spacing: .05em; }
+.profile-affil { margin: 0 0 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 0; }
+.links a {
+  display: inline-block; padding: 4px 14px; border: 1px solid var(--main);
+  border-radius: 999px; text-decoration: none; font-size: .85rem;
+}
+.links a:hover { background: var(--main); color: #fff; }
+
+/* ===== 表形式（経歴など） ===== */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { width: 9em; color: var(--main); font-weight: 600; white-space: nowrap; }
+
+/* ===== お知らせ ===== */
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 7.5em 5.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.news time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag {
+  display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 3px;
+  background: var(--main); color: #fff; text-align: center; height: fit-content; line-height: 1.6;
+}
+.tag.research { background: #2e6f9e; }
+.tag.works { background: #5b8c5a; }
+.tag.activity { background: var(--accent); }
+
+/* ===== カード ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
+.card {
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff;
+  transition: box-shadow .2s, transform .2s; display: flex; flex-direction: column;
+}
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translateY(-2px); }
+.card-img { aspect-ratio: 16/9; background: linear-gradient(135deg, #dfe6ef, #f3f5f8); display: grid; place-items: center; color: var(--muted); font-size: .85rem; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: 16px 18px 20px; flex: 1; }
+.card-body h3 { margin: 0 0 6px; }
+.card-body p { margin: 0 0 10px; font-size: .92rem; color: #444; }
+.card-meta { font-size: .8rem; color: var(--muted); }
+
+/* ===== 研究テーマ ===== */
+.theme { display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.theme:last-child { border-bottom: 0; }
+.theme .card-img { border-radius: 6px; }
+.theme h3 { margin-top: 0; }
+.keywords { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0 0; }
+.keywords li { font-size: .78rem; background: var(--bg-sub); padding: 2px 10px; border-radius: 3px; }
+
+/* ===== 業績リスト ===== */
+.pubs { padding-left: 1.6em; margin: 0; }
+.pubs li { margin-bottom: 12px; }
+.pubs .title { font-weight: 600; }
+.pubs .venue { font-style: italic; }
+.pubs a { font-size: .8rem; margin-left: .4em; }
+
+/* ===== タイムライン（活動） ===== */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 24px 24px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 9px;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+}
+.timeline time { color: var(--muted); font-size: .85rem; }
+.timeline h3 { margin: 0 0 4px; }
+.timeline p { margin: 0; color: #444; }
+
+/* ===== フィルターボタン（作品ページ） ===== */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button {
+  font: inherit; font-size: .85rem; padding: 4px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; cursor: pointer;
+}
+.filters button.active { background: var(--main); color: #fff; border-color: var(--main); }
+
+/* ===== トップへのリンク ===== */
+.more { text-align: right; margin-top: 12px; }
+
+/* ===== フッター ===== */
+.site-footer { background: var(--bg-sub); border-top: 1px solid var(--line); padding: 24px 0; font-size: .85rem; color: var(--muted); }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ===== スマホ表示 ===== */
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--main); }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; padding: 8px 0; }
+  .nav a { text-align: left; padding: 12px 24px; }
+  .nav a span { display: inline; margin-left: .6em; }
+  .profile, .theme { grid-template-columns: 1fr; }
+  .profile-photo { width: 160px; }
+  .news li { grid-template-columns: 1fr; gap: 2px; }
+  .table th { width: 6em; }
+}
